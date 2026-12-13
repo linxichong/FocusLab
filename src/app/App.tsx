@@ -5,6 +5,8 @@ import { requestPersistentStorage } from '@/services/database/records';
 import { Layout } from '@/components/layout/Layout';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { TrainingPage } from '@/features/schulte/TrainingPage';
+import { ExercisesPage } from '@/features/exercises/ExercisesPage';
+import { StroopPage } from '@/features/stroop/StroopPage';
 
 const ResultPage = lazy(() =>
   import('@/features/result/ResultPage').then((m) => ({ default: m.ResultPage })),
@@ -29,6 +31,8 @@ export default function App() {
             <Route element={<Layout />}>
               <Route index element={<DashboardPage />} />
               <Route path="train" element={<TrainingPage />} />
+              <Route path="exercises" element={<ExercisesPage />} />
+              <Route path="exercises/stroop" element={<StroopPage />} />
               <Route path="result/:id" element={<ResultPage />} />
               <Route path="history" element={<HistoryPage />} />
               <Route path="settings" element={<SettingsPage />} />
