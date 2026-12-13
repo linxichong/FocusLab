@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 250 250 250;
+  --color-surface: 255 255 255;
+  --color-border: 228 228 231;
+  --color-text: 24 24 27;
+  --color-muted: 113 113 122;
+  --color-accent: 79 70 229;
+  --color-accent-fg: 255 255 255;
+  --color-success: 22 163 74;
+  --color-danger: 220 38 38;
+}
+
+.dark {
+  --color-bg: 12 12 15;
+  --color-surface: 24 24 29;
+  --color-border: 46 46 54;
+  --color-text: 244 244 245;
+  --color-muted: 161 161 170;
+  --color-accent: 129 140 248;
+  --color-accent-fg: 12 12 15;
+  --color-success: 74 222 128;
+  --color-danger: 248 113 113;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
