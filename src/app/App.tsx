@@ -5,7 +5,6 @@ import { requestPersistentStorage } from '@/services/database/records';
 import { Layout } from '@/components/layout/Layout';
 import { HomePage } from '@/features/home/HomePage';
 import { TrainingPage } from '@/features/schulte/TrainingPage';
-import { ExercisesPage } from '@/features/exercises/ExercisesPage';
 import { StroopPage } from '@/features/stroop/StroopPage';
 import { NBackPage } from '@/features/nback/NBackPage';
 import { ReactionPage } from '@/features/reaction/ReactionPage';
@@ -34,11 +33,10 @@ export default function App() {
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
               <Route path="train" element={<TrainingPage />} />
-              <Route path="exercises" element={<ExercisesPage />} />
-              <Route path="exercises/stroop" element={<StroopPage />} />
-              <Route path="exercises/nback" element={<NBackPage />} />
-              <Route path="exercises/reaction" element={<ReactionPage />} />
-              <Route path="exercises/dual" element={<DualPage />} />
+              <Route path="train/stroop" element={<StroopPage />} />
+              <Route path="train/nback" element={<NBackPage />} />
+              <Route path="train/reaction" element={<ReactionPage />} />
+              <Route path="train/dual" element={<DualPage />} />
               <Route path="result/:id" element={<ResultPage />} />
               <Route path="history" element={<HistoryPage />} />
               <Route path="settings" element={<SettingsPage />} />

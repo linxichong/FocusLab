@@ -4,7 +4,6 @@ import { useTheme } from '@/app/themeContext';
 const navItems = [
   { to: '/', label: '首页', end: true },
   { to: '/train', label: '训练' },
-  { to: '/exercises', label: '练习' },
   { to: '/history', label: '历史' },
   { to: '/settings', label: '设置' },
 ];

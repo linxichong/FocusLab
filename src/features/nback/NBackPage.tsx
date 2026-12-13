@@ -76,10 +76,10 @@ export function NBackPage() {
             再来一轮
           </button>
           <Link
-            to="/exercises"
+            to="/"
             className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text"
           >
-            返回练习中心
+            返回首页
           </Link>
         </div>
       </section>

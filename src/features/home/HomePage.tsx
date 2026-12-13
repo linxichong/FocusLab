@@ -16,25 +16,25 @@ type OtherId = Exclude<ExerciseId, 'schulte'>;
 const OTHER_EXERCISES: readonly { id: OtherId; to: string; title: string; desc: string }[] = [
   {
     id: 'stroop',
-    to: '/exercises/stroop',
+    to: '/train/stroop',
     title: 'Stroop 颜色干扰',
     desc: '忽略文字含义，点击文字颜色，训练抑制控制。',
   },
   {
     id: 'nback',
-    to: '/exercises/nback',
+    to: '/train/nback',
     title: 'N-back 工作记忆',
     desc: '判断当前字母是否与 2 个字母之前相同。',
   },
   {
     id: 'reaction',
-    to: '/exercises/reaction',
+    to: '/train/reaction',
     title: '反应速度',
     desc: '看到信号后尽快点击，记录反应时间。',
   },
   {
     id: 'dual',
-    to: '/exercises/dual',
+    to: '/train/dual',
     title: '颜色/字母双任务',
     desc: '根据提示判断颜色或字母，训练任务切换。',
   },
@@ -63,6 +63,11 @@ function useLatestResults(): Partial<Record<OtherId, ExerciseResult>> {
 
   return latest;
 }
+
+const CARD_CLASS =
+  'flex min-h-[24rem] flex-col rounded-card border border-border bg-surface p-5 shadow-card';
+const START_BUTTON_CLASS =
+  'mt-auto inline-block self-start rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg';
 
 function BenchmarkRow({ id, score }: { id: ExerciseId; score: number | null }) {
   const { typical, unit } = BENCHMARKS[id];
@@ -94,7 +99,7 @@ export function HomePage() {
       </header>
 
       <ul className="grid gap-4 sm:grid-cols-2">
-        <li className="flex flex-col rounded-card border border-border bg-surface p-5 shadow-card sm:col-span-2">
+        <li className={CARD_CLASS}>
           <h2 className="text-base font-medium">舒尔特方格</h2>
           <p className="mt-1 text-sm text-muted">
             按顺序找到并点击 1 到 N² 的数字，提升视觉搜索与专注力。
@@ -132,10 +137,7 @@ export function HomePage() {
           </dl>
           <BenchmarkRow id="schulte" score={best === null ? null : best / 1000} />
 
-          <Link
-            to={`/train?size=${size}`}
-            className="mt-4 inline-block self-start rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg"
-          >
+          <Link to={`/train?size=${size}`} className={START_BUTTON_CLASS}>
             开始练习
           </Link>
         </li>
@@ -143,10 +145,7 @@ export function HomePage() {
         {OTHER_EXERCISES.map((e) => {
           const result = latest[e.id];
           return (
-            <li
-              key={e.id}
-              className="flex flex-col rounded-card border border-border bg-surface p-5 shadow-card"
-            >
+            <li key={e.id} className={CARD_CLASS}>
               <h2 className="text-base font-medium">{e.title}</h2>
               <p className="mt-1 text-sm text-muted">{e.desc}</p>
               <dl className="mt-4 grid grid-cols-2 gap-1 text-sm">
@@ -156,10 +155,7 @@ export function HomePage() {
                 </dd>
               </dl>
               <BenchmarkRow id={e.id} score={result ? result.score : null} />
-              <Link
-                to={e.to}
-                className="mt-4 inline-block self-start text-sm text-accent hover:underline"
-              >
+              <Link to={e.to} className={START_BUTTON_CLASS}>
                 开始练习
               </Link>
             </li>
