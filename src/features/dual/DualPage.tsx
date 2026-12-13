@@ -1,6 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { DUAL_HEX, DUAL_TRIALS, createTrial, scoreDual, type DualTrial } from '@/features/dual/engine';
+import { BenchmarkNote } from '@/features/exercises/BenchmarkNote';
+import { recordExercise } from '@/features/exercises/recordExercise';
+import {
+  DUAL_HEX,
+  DUAL_TRIALS,
+  createTrial,
+  scoreDual,
+  type DualTrial,
+} from '@/features/dual/engine';
 
 const CUE_LABEL = { color: '颜色：暖色？', letter: '字母：元音？' } as const;
 
@@ -15,6 +23,12 @@ export function DualPage() {
   const index = answers.length;
   const finished = index >= trials.length;
   const current = trials[index];
+
+  useEffect(() => {
+    if (!finished) return;
+    const s = scoreDual(trials, answers);
+    recordExercise('dual', Math.round((s.correct / s.total) * 100), `${s.correct}/${s.total} 正确`);
+  }, [finished, trials, answers]);
 
   function answer(yes: boolean) {
     setAnswers((prev) => [...prev, yes]);
@@ -33,11 +47,19 @@ export function DualPage() {
         <p className="mt-4 font-mono text-lg">
           {s.correct} / {s.total}（{Math.round((s.correct / s.total) * 100)}%）
         </p>
+        <BenchmarkNote exercise="dual" score={Math.round((s.correct / s.total) * 100)} />
         <div className="mt-6 flex justify-center gap-3">
-          <button type="button" onClick={restart} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg">
+          <button
+            type="button"
+            onClick={restart}
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg"
+          >
             再来一轮
           </button>
-          <Link to="/exercises" className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text">
+          <Link
+            to="/exercises"
+            className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text"
+          >
             返回练习中心
           </Link>
         </div>
@@ -64,10 +86,18 @@ export function DualPage() {
         {current.letter}
       </div>
       <div className="grid w-full grid-cols-2 gap-3">
-        <button type="button" onClick={() => answer(true)} className="rounded-lg bg-accent py-3 font-medium text-accent-fg">
+        <button
+          type="button"
+          onClick={() => answer(true)}
+          className="rounded-lg bg-accent py-3 font-medium text-accent-fg"
+        >
           是
         </button>
-        <button type="button" onClick={() => answer(false)} className="rounded-lg border border-border py-3 font-medium">
+        <button
+          type="button"
+          onClick={() => answer(false)}
+          className="rounded-lg border border-border py-3 font-medium"
+        >
           否
         </button>
       </div>

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BenchmarkNote } from '@/features/exercises/BenchmarkNote';
+import { recordExercise } from '@/features/exercises/recordExercise';
 import {
   STROOP_COLORS,
   STROOP_HEX,
@@ -17,6 +19,15 @@ export function StroopPage() {
   const [index, setIndex] = useState(0);
   const [correct, setCorrect] = useState(0);
   const finished = index >= TOTAL_TRIALS;
+
+  useEffect(() => {
+    if (!finished) return;
+    recordExercise(
+      'stroop',
+      Math.round(accuracy(correct, TOTAL_TRIALS) * 100),
+      `${correct}/${TOTAL_TRIALS} 正确`,
+    );
+  }, [finished, correct]);
 
   function answer(color: StroopColor) {
     if (finished) return;
@@ -40,6 +51,7 @@ export function StroopPage() {
           {correct} / {TOTAL_TRIALS}
         </p>
         <p className="mt-1 text-sm text-muted">正确率 {rate}%</p>
+        <BenchmarkNote exercise="stroop" score={rate} />
         <div className="mt-6 flex justify-center gap-3">
           <button
             type="button"
@@ -48,7 +60,10 @@ export function StroopPage() {
           >
             再来一轮
           </button>
-          <Link to="/exercises" className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text">
+          <Link
+            to="/exercises"
+            className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text"
+          >
             返回练习中心
           </Link>
         </div>

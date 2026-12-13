@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BenchmarkNote } from '@/features/exercises/BenchmarkNote';
+import { recordExercise } from '@/features/exercises/recordExercise';
 import { REACTION_TRIALS, randomDelay, summarize } from '@/features/reaction/engine';
 
 type Phase = 'idle' | 'waiting' | 'ready' | 'early' | 'done';
@@ -11,6 +13,12 @@ export function ReactionPage() {
   const timerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  useEffect(() => {
+    if (phase !== 'done') return;
+    const avg = summarize(times).average ?? 0;
+    recordExercise('reaction', avg, `平均 ${avg} ms`);
+  }, [phase, times]);
 
   function scheduleReady() {
     setPhase('waiting');
@@ -55,11 +63,19 @@ export function ReactionPage() {
           <dt className="text-muted">平均</dt>
           <dd className="font-mono">{s.average} ms</dd>
         </dl>
+        <BenchmarkNote exercise="reaction" score={s.average ?? 0} />
         <div className="mt-6 flex justify-center gap-3">
-          <button type="button" onClick={start} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg">
+          <button
+            type="button"
+            onClick={start}
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg"
+          >
             再来一轮
           </button>
-          <Link to="/exercises" className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text">
+          <Link
+            to="/exercises"
+            className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text"
+          >
             返回练习中心
           </Link>
         </div>

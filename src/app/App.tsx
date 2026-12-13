@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from '@/app/theme';
 import { requestPersistentStorage } from '@/services/database/records';
 import { Layout } from '@/components/layout/Layout';
-import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { HomePage } from '@/features/home/HomePage';
 import { TrainingPage } from '@/features/schulte/TrainingPage';
 import { ExercisesPage } from '@/features/exercises/ExercisesPage';
 import { StroopPage } from '@/features/stroop/StroopPage';
@@ -32,7 +32,7 @@ export default function App() {
         <Suspense fallback={<p className="p-6 text-sm text-muted">加载中…</p>}>
           <Routes>
             <Route element={<Layout />}>
-              <Route index element={<DashboardPage />} />
+              <Route index element={<HomePage />} />
               <Route path="train" element={<TrainingPage />} />
               <Route path="exercises" element={<ExercisesPage />} />
               <Route path="exercises/stroop" element={<StroopPage />} />

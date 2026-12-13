@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BenchmarkNote } from '@/features/exercises/BenchmarkNote';
+import { recordExercise } from '@/features/exercises/recordExercise';
 import { createSequence, scoreResponses, type NBackLetter } from '@/features/nback/engine';
 
 const N = 2;
@@ -20,6 +22,14 @@ export function NBackPage() {
     }, STIMULUS_MS);
     return () => window.clearTimeout(timer);
   }, [index, finished]);
+
+  useEffect(() => {
+    if (!finished) return;
+    const s = scoreResponses(sequence, responses, N);
+    const total = s.hits + s.misses;
+    const rate = total === 0 ? 0 : Math.round((s.hits / total) * 100);
+    recordExercise('nback', rate, `命中 ${s.hits}/${total}，误报 ${s.falseAlarms}`);
+  }, [finished, sequence, responses]);
 
   function respond() {
     if (finished) return;
@@ -45,17 +55,30 @@ export function NBackPage() {
         <h1 className="text-xl font-semibold">{N}-back 工作记忆完成</h1>
         <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
           <dt className="text-muted">命中</dt>
-          <dd className="font-mono">{s.hits} / {total}</dd>
+          <dd className="font-mono">
+            {s.hits} / {total}
+          </dd>
           <dt className="text-muted">漏报</dt>
           <dd className="font-mono">{s.misses}</dd>
           <dt className="text-muted">误报</dt>
           <dd className="font-mono">{s.falseAlarms}</dd>
         </dl>
+        <BenchmarkNote
+          exercise="nback"
+          score={total === 0 ? 0 : Math.round((s.hits / total) * 100)}
+        />
         <div className="mt-6 flex justify-center gap-3">
-          <button type="button" onClick={restart} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg">
+          <button
+            type="button"
+            onClick={restart}
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg"
+          >
             再来一轮
           </button>
-          <Link to="/exercises" className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text">
+          <Link
+            to="/exercises"
+            className="rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text"
+          >
             返回练习中心
           </Link>
         </div>
