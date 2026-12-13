@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 const exercises = [
   { to: '/train', title: '舒尔特方格', desc: '按顺序找数字，训练视觉搜索与专注力。' },
   { to: '/exercises/stroop', title: 'Stroop 颜色干扰', desc: '忽略文字含义，点击文字颜色，训练抑制控制。' },
-  { to: '#', title: 'N-back 工作记忆', desc: '判断当前刺激是否与 N 步前相同。即将推出。' },
+  { to: '/exercises/nback', title: 'N-back 工作记忆', desc: '判断当前字母是否与 2 个字母之前相同。' },
   { to: '#', title: '反应速度', desc: '看到信号后尽快点击。即将推出。' },
   { to: '#', title: '颜色/字母双任务', desc: '同时处理两类刺激，训练任务切换。即将推出。' },
 ];
