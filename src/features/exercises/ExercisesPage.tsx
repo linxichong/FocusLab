@@ -5,7 +5,7 @@ const exercises = [
   { to: '/exercises/stroop', title: 'Stroop 颜色干扰', desc: '忽略文字含义，点击文字颜色，训练抑制控制。' },
   { to: '/exercises/nback', title: 'N-back 工作记忆', desc: '判断当前字母是否与 2 个字母之前相同。' },
   { to: '/exercises/reaction', title: '反应速度', desc: '看到信号后尽快点击，记录反应时间。' },
-  { to: '#', title: '颜色/字母双任务', desc: '同时处理两类刺激，训练任务切换。即将推出。' },
+  { to: '/exercises/dual', title: '颜色/字母双任务', desc: '根据提示判断颜色或字母，训练任务切换。' },
 ];
 
 export function ExercisesPage() {
